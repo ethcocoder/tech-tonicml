@@ -1,0 +1,19 @@
+{
+    "name": "tech-tonicml/platform",
+    "description": "AI/ML Platform",
+    "type": "project",
+    "require": {
+        "vlucas/phpdotenv": "5.5"
+    },
+    "authors": [
+        {
+            "name": "Antigravity",
+            "email": "antigravity@google.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+RewriteEngine On
+
+# Redirect all requests to index.php (except existing files/folders)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "^\.env$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect config directory
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^app/ - [F,L]
+    RewriteRule ^vendor/ - [F,L]
+    RewriteRule ^resources/ - [F,L]
+</IfModule>
+
+# Allow access to assets
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} ^/assets/
+    RewriteRule ^(.*)$ - [L]
+</IfModule>
